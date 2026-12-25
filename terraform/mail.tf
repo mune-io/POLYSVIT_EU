@@ -131,7 +131,11 @@ resource "aws_apigatewayv2_api" "contact_form" {
   protocol_type = "HTTP"
 
   cors_configuration {
-    allow_origins = ["http://${aws_s3_bucket_website_configuration.site.website_endpoint}"]
+    allow_origins = [
+      "https://polysvit.eu",
+      "https://www.polysvit.eu",
+      "http://${aws_s3_bucket_website_configuration.site.website_endpoint}",
+    ]
     allow_methods = ["POST", "OPTIONS"]
     allow_headers = ["content-type"]
   }
