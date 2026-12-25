@@ -33,3 +33,4 @@ terraform/lambda/*.zip
 *.njsproj
 *.sln
 *.sw?
+terraform/old-state-*/

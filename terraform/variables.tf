@@ -10,13 +10,13 @@ variable "aws_region" {
 variable "aws_account_id" {
   description = "AWS account ID this stack must be deployed into (safety guard)."
   type        = string
-  default     = "780770254140" # PIKA_NOWA (target account as of the last change)
+  default     = "062956467042" # POLYSVIT — management account (info@polysvit.eu)
 }
 
 variable "aws_profile" {
   description = "Named AWS CLI profile to use for authentication. Leave empty to fall back to the default credential chain (AWS_PROFILE env var, env access keys, instance role, etc.)."
   type        = string
-  default     = "PIKA_NOWA"
+  default     = "POLYSVIT"
 }
 
 variable "bucket_name" {

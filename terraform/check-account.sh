@@ -9,9 +9,9 @@
 
 set -u
 
-EXPECTED_ACCOUNT="780770254140" # PIKA_NOWA — must match terraform/variables.tf: aws_account_id
+EXPECTED_ACCOUNT="062956467042" # POLYSVIT — must match terraform/variables.tf: aws_account_id
 
-export AWS_PROFILE="PIKA_NOWA"
+export AWS_PROFILE="POLYSVIT"
 
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'

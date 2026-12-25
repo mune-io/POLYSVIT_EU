@@ -1,4 +1,4 @@
-# Terraform — S3 static website (PIKA_NOWA)
+# Terraform — S3 static website (POLYSVIT)
 
 Деплоит собранный лендинг (`npm run build` → `../dist`) как статический сайт
 на S3: бакет + static website hosting + публичное чтение объектов.
@@ -7,25 +7,26 @@
 
 Захардкожено под аккаунт:
 
-- **Account**: PIKA_NOWA — `780770254140` (был сменён с POLYSVIT_EU /
-  `267965637906` — см. историю изменений в variables.tf/provider.tf, если
+- **Account**: POLYSVIT (management account, info@polysvit.eu) — `062956467042`
+  (до этого был PIKA_NOWA / `780770254140`, ещё раньше POLYSVIT_EU /
+  `267965637906` — см. git-историю изменений в variables.tf/provider.tf, если
   понадобится переключить обратно)
 - **Region**: `eu-central-1` (Frankfurt) — регион явно не был указан, выбран
   как ближайший к Щецину; поменяйте через `-var="aws_region=..."`, если
   нужен другой.
 
-Provider настроен с `allowed_account_ids = ["780770254140"]` — `terraform
+Provider настроен с `allowed_account_ids = ["062956467042"]` — `terraform
 apply` откажется выполняться, если активные креды указывают на другой
 AWS-аккаунт (например, если случайно остался залогинен другой профиль).
 
-## 1. Учётные данные для аккаунта 780770254140
+## 1. Учётные данные для аккаунта 062956467042
 
-Всё лежит в одном именованном профиле `PIKA_NOWA` (`~/.aws/config` +
+Всё лежит в одном именованном профиле `POLYSVIT` (`~/.aws/config` +
 `~/.aws/credentials`) — заполните его своими ключами:
 
 ```bash
-aws configure --profile PIKA_NOWA
-# Access Key ID / Secret Access Key — из IAM консоли аккаунта 780770254140
+aws configure --profile POLYSVIT
+# Access Key ID / Secret Access Key — из IAM консоли аккаунта 062956467042
 # Default region: eu-central-1
 # Default output format: json
 ```
@@ -34,14 +35,14 @@ aws configure --profile PIKA_NOWA
 [check-account.sh](check-account.sh) — см. ниже, либо вручную:
 
 ```bash
-aws sts get-caller-identity --profile PIKA_NOWA
-# "Account" в выводе должен быть 780770254140
+aws sts get-caller-identity --profile POLYSVIT
+# "Account" в выводе должен быть 062956467042
 ```
 
 ## 2. Собрать сайт
 
 ```bash
-cd /media/clearcomp/E/POLYSVIT
+cd /media/clearcomp/DATA/POLYSVIT
 npm install
 npm run build   # создаёт ../dist, который terraform загрузит в S3
 ```
@@ -51,18 +52,18 @@ npm run build   # создаёт ../dist, который terraform загруз�
 ```bash
 cd terraform
 terraform init
-terraform plan  -var="aws_profile=PIKA_NOWA" -var="bucket_name=polysvit-eu-landing"
-terraform apply -var="aws_profile=PIKA_NOWA" -var="bucket_name=polysvit-eu-landing"
+terraform plan  -var="aws_profile=POLYSVIT" -var="bucket_name=polysvit-eu-landing"
+terraform apply -var="aws_profile=POLYSVIT" -var="bucket_name=polysvit-eu-landing"
 ```
 
 Если `bucket_name` не задать, будет использовано имя
-`polysvit-eu-780770254140` (гарантированно уникально, так как включает ID
+`polysvit-eu-062956467042` (гарантированно уникально, так как включает ID
 аккаунта). Имя бакета можно закрепить в `terraform.tfvars` (файл уже в
 `.gitignore`, туда же удобно положить `aws_profile`):
 
 ```hcl
 # terraform/terraform.tfvars
-aws_profile = "PIKA_NOWA"
+aws_profile = "POLYSVIT"
 bucket_name = "polysvit-eu-landing"
 ```
 
@@ -76,7 +77,7 @@ Terraform отслеживает содержимое каждого файла 
 
 ```bash
 npm run build
-terraform apply -var="aws_profile=PIKA_NOWA" -var="bucket_name=polysvit-eu-landing"
+terraform apply -var="aws_profile=POLYSVIT" -var="bucket_name=polysvit-eu-landing"
 ```
 
 — перезальются только изменившиеся файлы.
@@ -107,7 +108,7 @@ Lambda сторона — сервис-принципал `apigateway.amazonaws.
 Прочитать накопленные сообщения:
 
 ```bash
-aws s3 cp s3://polysvit-eu-780770254140-mail/mail.txt - --profile PIKA_NOWA
+aws s3 cp s3://polysvit-eu-062956467042-mail/mail.txt - --profile POLYSVIT
 ```
 
 **Важно про эту форму:**
